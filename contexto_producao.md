@@ -1,11 +1,13 @@
 # Contexto de Produção — Pauzinhos
 
 **Última atualização:** 08/12/2026
-**Estado:** hotsite completo e validado, pronto para revisão de conteúdos e publicação.
+**Estado:** hotsite completo e validado, publicado em ambiente de teste (GitHub Pages), pronto para revisão de conteúdos.
 **Pasta do projeto:** `C:\xampp\htdocs\pauzinhos_guimaraes`
-**Pré-visualização:** `http://localhost/pauzinhos_guimaraes/` (XAMPP/Apache)
+**Pré-visualização local:** `http://localhost/pauzinhos_guimaraes/` (XAMPP/Apache)
+**Ambiente de teste (online):** https://icaroffs.github.io/pauzinhos-guimaraes/
+**Repositório:** https://github.com/icaroffs/pauzinhos-guimaraes (público, branch `main`)
+**Versionamento:** repositório Git inicializado e ligado ao GitHub; publicação automática via GitHub Pages a cada `git push` na `main`.
 **Servidor local de testes:** parado (porta 8088 livre).
-**Versionamento:** a pasta ainda não é um repositório Git.
 
 ---
 
@@ -13,12 +15,15 @@
 
 O site de uma página (landing page/hotsite) do **Pauzinhos** está implementado,
 com o novo logótipo integrado e sem erros conhecidos de layout, JavaScript ou
-acessibilidade. Está pronto para a fase de validação de conteúdos com o cliente
-e posterior publicação.
+acessibilidade. Foi publicado um **ambiente de teste** em GitHub Pages
+(https://icaroffs.github.io/pauzinhos-guimaraes/), marcado como `noindex` para
+não ser indexado, e está pronto para a fase de validação de conteúdos com o
+cliente.
 
 O trabalho que falta não é de desenvolvimento base: são confirmações de dados
-reais (ementa, preços, horário, fotografias), definição de domínio/hosting e
-substituição de URLs relativas de partilha por URLs absolutas.
+reais (ementa, preços, horário, fotografias), definição de domínio/hosting
+definitivo, substituição de URLs relativas de partilha por URLs absolutas e
+remoção do bloqueio de indexação do ambiente de teste.
 
 ---
 
@@ -176,10 +181,14 @@ README.md               Instruções de edição e publicação
 - [ ] Adicionar `canonical` e, se aplicável, `url` ao JSON-LD.
 - [ ] Testar pré-visualização de partilha (WhatsApp, Facebook, LinkedIn).
 - [ ] Testar em iPhone/Android reais, incluindo safe areas.
+- [ ] Remover `robots.txt` com `Disallow: /` (bloqueio de indexação) usado no
+      ambiente de teste, antes da publicação oficial.
 - [ ] Opcional: `sitemap.xml`, `robots.txt`, página 404, manifest PWA.
 - [ ] Opcional: analytics e banner de cookies — só se forem introduzidos
       scripts de tracking; atualmente o site não usa cookies de terceiros.
-- [ ] Inicializar repositório Git e criar um primeiro commit.
+- [x] Inicializar repositório Git e criar um primeiro commit (repositório
+      público `icaroffs/pauzinhos-guimaraes`, branch `main`).
+- [x] Publicar ambiente de teste em GitHub Pages.
 
 ---
 
@@ -191,8 +200,12 @@ README.md               Instruções de edição e publicação
 - O mapa é ilustrativo e abre o Google Maps; não está incorporado.
 - As imagens são de stock (Unsplash), não do restaurante.
 - O logótipo é raster.
-- As URLs de Open Graph continuam relativas até haver domínio definido.
-- O projeto não está versionado em Git.
+- As URLs de Open Graph continuam relativas até haver domínio definido, pelo
+  que a pré-visualização de partilha pode não aparecer correta no ambiente de
+  teste.
+- O ambiente de teste bloqueia indexação (`robots.txt` com `Disallow: /`); não
+  deve ser tratado como site oficial até essa regra ser removida e o domínio
+  definitivo ser configurado.
 
 ---
 
@@ -208,7 +221,18 @@ README.md               Instruções de edição e publicação
 
 3. Editar conteúdos conforme `README.md`.
 4. Validar novamente com o browser em mobile e desktop.
-5. Publicar e atualizar as URLs absolutas de SEO/partilha.
+5. Publicar atualizações no ambiente de teste:
+
+   ```bash
+   git add -A
+   git commit -m "Descrição da alteração"
+   git push
+   ```
+
+   O GitHub Pages reconstrói o site automaticamente (~1 minuto) em
+   https://icaroffs.github.io/pauzinhos-guimaraes/.
+6. Antes da publicação oficial: definir domínio/hosting, remover o `robots.txt`
+   de bloqueio e atualizar as URLs absolutas de SEO/partilha.
 
 **Próximo passo recomendado:** validação da ementa, preços, horário e
 fotografias com o cliente; em paralelo, definição de domínio/hosting para

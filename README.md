@@ -6,6 +6,9 @@ dependências de build.
 
 > Estado da produção, QA e pendências: ver [`contexto_producao.md`](contexto_producao.md).
 
+**Ambiente de teste:** https://icaroffs.github.io/pauzinhos-guimaraes/
+(repositório: https://github.com/icaroffs/pauzinhos-guimaraes).
+
 ## Pré-visualizar
 
 Com o XAMPP/Apache ativo, abra:
