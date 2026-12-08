@@ -1,0 +1,4 @@
+# Ambiente de TESTE — não indexar.
+# Remover este ficheiro (ou estas linhas) antes da publicação oficial.
+User-agent: *
+Disallow: /
